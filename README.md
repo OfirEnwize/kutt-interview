@@ -18,6 +18,19 @@
 [![Contributions](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](https://github.com/thedevs-network/kutt/#contributing)
 [![GitHub license](https://img.shields.io/github/license/thedevs-network/kutt.svg)](https://github.com/thedevs-network/kutt/blob/develop/LICENSE)
 
+## Quick start (local, no Docker)
+
+Requires **Node.js 20-26**. Nothing else to install (no Docker, no Python).
+
+```sh
+git clone <this-repo-url>
+cd <repo-folder>
+npm install    # also creates .env, generates a JWT secret and sets up a local SQLite database
+npm run dev    # http://localhost:3000
+```
+
+On first visit you'll be asked to create an admin account. If setup fails for any reason, run `npm run setup` again.
+
 ## Table of contents
 
 - [Key features](#key-features)

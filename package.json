@@ -4,6 +4,9 @@
   "description": "Modern URL shortener.",
   "main": "./server/server.js",
   "scripts": {
+    "preinstall": "node scripts/check-node.js",
+    "setup": "node scripts/setup.js",
+    "postinstall": "node scripts/setup.js",
     "dev": "node --watch-path=./server --watch-path=./custom server/server.js",
     "start": "node server/server.js --production",
     "migrate": "knex migrate:latest",
@@ -25,7 +28,7 @@
   "homepage": "https://github.com/thedevs-network/kutt#readme",
   "dependencies": {
     "bcryptjs": "2.4.3",
-    "better-sqlite3": "11.8.1",
+    "better-sqlite3": "12.11.1",
     "bull": "4.16.5",
     "cookie-parser": "1.4.7",
     "cookie-session": "2.1.1",
