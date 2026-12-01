@@ -26,6 +26,13 @@ if (process.argv.includes("--production")) {
   process.env.NODE_ENV = "production";
 }
 
+// if is started with the --dev argument (npm run dev), then set NODE_ENV to development
+// so local links are generated with http:// instead of https://.
+// without NODE_ENV, envalid treats the app as production.
+if (process.argv.includes("--dev") && !process.env.NODE_ENV) {
+  process.env.NODE_ENV = "development";
+}
+
 const spec = {
   PORT: num({ default: 3000 }),
   SITE_NAME: str({ example: "Kutt", default: "Kutt" }),
